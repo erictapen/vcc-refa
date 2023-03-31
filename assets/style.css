@@ -180,12 +180,9 @@ hr {
   grid-column: 8;
 }
 
-#modeview {
-  flex: 1;
-}
-
 #artwalk-canvas {
+  flex: 1;
   width: 100%;
-  position: absolute;
+  position: relative;
 }
 

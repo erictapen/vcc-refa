@@ -53,7 +53,7 @@ painting globalAnimationFrame paintingUrl index maybeHmo =
                             , style "transform" "translate(-50%, -50%)"
                             , style "position" "absolute"
                             , style "top" "200px"
-                            , style "left" ((fromFloat <| 40 * normalisedPaintingPosition) ++ "%")
+                            , style "left" ((fromFloat <| 4 * normalisedPaintingPosition) ++ "%")
                             ]
                             [ img [ src url ] []
                             ]
@@ -71,18 +71,14 @@ artwalk :
 artwalk hmoCache paintingUrl paintings position =
     div
         [ id "artwalk-canvas"
+        , style "background-image" <| "url(" ++ baseUrlPath ++ "/assets/background.png" ++ ")"
         ]
-        [ img
-            [ href <| baseUrlPath ++ "/assets/background.png"
-            ]
-            []
-        , div [] <|
-            List.reverse <|
-                List.indexedMap (painting position paintingUrl) <|
-                    map (\i -> Dict.get i hmoCache) <|
-                        map Tuple.first <|
-                            paintings
-        ]
+    <|
+        List.reverse <|
+            List.indexedMap (painting position paintingUrl) <|
+                map (\i -> Dict.get i hmoCache) <|
+                    map Tuple.first <|
+                        paintings
 
 
 {-| The artwalk view.

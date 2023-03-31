@@ -291,24 +291,20 @@ view model =
                     ]
                 ]
             , FilterBar.View.view model.mode model.selects model.filters
-            , div [ id "modeview" ]
-                (case model.mode of
-                    Artwalk aw ->
-                        [ Artwalk.View.view
-                            model.filters
-                            model.typesCache
-                            model.hmoCache
-                            aw.position
-                        ]
+            , case model.mode of
+                Artwalk aw ->
+                    Artwalk.View.view
+                        model.filters
+                        model.typesCache
+                        model.hmoCache
+                        aw.position
 
-                    Relational r ->
-                        [ Relational.View.view
-                            model.typesCache
-                            model.hmoCache
-                            r.paintingId
-                            model.filters
-                        ]
-                )
+                Relational r ->
+                    Relational.View.view
+                        model.typesCache
+                        model.hmoCache
+                        r.paintingId
+                        model.filters
             , a [ href "https://github.com/erictapen/vcc-refa" ] [ text "Source code" ]
             ]
         ]
