@@ -48,12 +48,20 @@ painting globalAnimationFrame paintingUrl index maybeHmo =
                         a
                             [ href <| paintingUrl hmo.id
                             , class "artwalk-painting"
-
-                            -- enable us to place the picture on its center
-                            , style "transform" "translate(-50%, -50%)"
+                            , style "transform" <|
+                                "scale("
+                                    ++ fromFloat (1 / ((109 * normalisedPaintingPosition) / (82 * normalisedPaintingPosition + 27)))
+                                    ++ ") "
+                            , style "opacity" <| fromFloat <| 10 * normalisedPaintingPosition
                             , style "position" "absolute"
-                            , style "top" "200px"
-                            , style "left" ((fromFloat <| 4 * normalisedPaintingPosition) ++ "%")
+                            , style "top" "50%"
+                            , style "left"
+                                ((fromFloat <|
+                                    50
+                                        - (15 * ((109 * normalisedPaintingPosition) / (82 * normalisedPaintingPosition + 27)))
+                                 )
+                                    ++ "%"
+                                )
                             ]
                             [ img [ src url ] []
                             ]
