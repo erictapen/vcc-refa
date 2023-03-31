@@ -184,5 +184,12 @@ hr {
   flex: 1;
   width: 100%;
   position: relative;
+  background-image: url("/refa/assets/background.png"), linear-gradient(rgb(11, 26, 33), rgb(11, 26, 33));
+  background-position: 0 50%;
+  background-repeat: no-repeat;
+  background-size: 100%;
 }
 
+#footer {
+  background: #0b1a21;
+}

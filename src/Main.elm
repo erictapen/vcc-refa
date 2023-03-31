@@ -305,7 +305,7 @@ view model =
                         model.hmoCache
                         r.paintingId
                         model.filters
-            , a [ href "https://github.com/erictapen/vcc-refa" ] [ text "Source code" ]
+            , div [ id "footer" ] [ a [ href "https://github.com/erictapen/vcc-refa" ] [ text "Source code" ] ]
             ]
         ]
     }

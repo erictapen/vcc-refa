@@ -71,7 +71,6 @@ artwalk :
 artwalk hmoCache paintingUrl paintings position =
     div
         [ id "artwalk-canvas"
-        , style "background-image" <| "url(" ++ baseUrlPath ++ "/assets/background.png" ++ ")"
         ]
     <|
         List.reverse <|
