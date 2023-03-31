@@ -55,6 +55,7 @@ painting globalAnimationFrame paintingUrl index maybeHmo =
                             , style "opacity" <| fromFloat <| 10 * normalisedPaintingPosition
                             , style "position" "absolute"
                             , style "top" "50%"
+                            , style "overflow" "hidden"
                             , style "left"
                                 ((fromFloat <|
                                     50
@@ -63,7 +64,7 @@ painting globalAnimationFrame paintingUrl index maybeHmo =
                                     ++ "%"
                                 )
                             ]
-                            [ img [ src url ] []
+                            [ img [ src url, style "transform" "scale(1.2)" ] []
                             ]
 
                     Nothing ->
