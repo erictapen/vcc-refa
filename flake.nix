@@ -17,8 +17,6 @@
         revision = self.rev or "dirty";
       };
 
-      nixosModule = import ./module.nix self.packages.x86_64-linux.webapp;
-
       devShell.x86_64-linux = pkgs.mkShell {
         buildInputs = with pkgs; with elmPackages; [
           elm
