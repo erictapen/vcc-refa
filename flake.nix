@@ -1,41 +1,49 @@
 {
   description = "Visualizing Cultural Collections - Restaging Fashion";
 
-  inputs.nixpkgs.url = "github:NixOS/Nixpkgs/nixos-unstable";
+  inputs = {
+    nixpkgs.url = "github:NixOS/Nixpkgs/nixos-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
 
-  outputs = { self, nixpkgs }:
-    let
-      config = { system = "x86_64-linux"; };
-      pkgs = import nixpkgs config;
-    in
-    {
+  outputs = { self, nixpkgs, flake-utils }:
+    flake-utils.lib.eachSystem
+      [ "x86_64-linux" "aarch64-linux" ]
+      (system:
+        let pkgs = nixpkgs.legacyPackages.${system}; in
 
-      defaultPackage.x86_64-linux = self.packages.x86_64-linux.webapp;
+        {
 
-      packages.x86_64-linux.webapp = import ./default.nix {
-        inherit nixpkgs config;
-        revision = self.rev or "dirty";
-      };
+          defaultPackage.x86_64-linux = self.packages.x86_64-linux.webapp;
 
-      devShell.x86_64-linux = pkgs.mkShell {
-        buildInputs = with pkgs; with elmPackages; [
-          elm
-          elm-format
-          elm-test
-          elm-json
-          elm2nix
-          elm-review
-          (python3.withPackages (ps: with ps; [
-            pandas
-          ]))
-          (inkscape-with-extensions.override {
-            inkscapeExtensions = with inkscape-extensions; [
-              applytransforms
+          packages = {
+            default = self.packages.${system}.webapp;
+            webapp = import ./default.nix {
+              inherit nixpkgs;
+              config = { inherit system; };
+              revision = self.rev or "dirty";
+            };
+          };
+
+          devShells.default = pkgs.mkShell {
+            buildInputs = with pkgs; with elmPackages; [
+              elm
+              elm-format
+              elm-test
+              elm-json
+              elm2nix
+              elm-review
+              (python3.withPackages (ps: with ps; [
+                pandas
+              ]))
+              (inkscape-with-extensions.override {
+                inkscapeExtensions = with inkscape-extensions; [
+                  applytransforms
+                ];
+              })
+              (import ./nginx.nix pkgs)
             ];
-          })
-          (import ./nginx.nix pkgs)
-        ];
-      };
+          };
 
-    };
+        });
 }
