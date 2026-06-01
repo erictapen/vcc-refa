@@ -19,7 +19,7 @@ let
       inherit name src;
 
       buildInputs = with elmPackages; [ elm elm-test ]
-        ++ lib.optional outputJavaScript nodePackages.uglify-js;
+        ++ lib.optional outputJavaScript uglify-js;
 
       buildPhase = pkgs.elmPackages.fetchElmDeps {
         elmPackages = import srcs;
