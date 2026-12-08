@@ -2,7 +2,7 @@
   description = "Visualizing Cultural Collections - Restaging Fashion";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/Nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/Nixpkgs/nixos-26.05";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
